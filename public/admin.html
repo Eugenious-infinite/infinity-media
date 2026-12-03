@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinity Media — Studio Admin Command Center</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #0C0E16; color: #F8FAFC; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .panel-card { background: #141724; border: 1px solid rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="adminLoginScreen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="panel-card rounded-2xl max-w-md w-full p-8 shadow-2xl">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="bg-white/95 px-2.5 py-1.5 rounded-xl shadow">
+          <img src="/logo.png" alt="Infinity Media Logo" class="h-8 w-auto object-contain" />
+        </div>
+        <div>
+          <h1 class="text-xl font-bold leading-none">Studio Admin Portal</h1>
+          <span class="text-xs text-cyan-300">Infinity Media Command Center</span>
+        </div>
+      </div>
+
+      <form id="adminAuthForm" class="space-y-3" autocomplete="off">
+        <input id="adminName" type="text" placeholder="Admin Full Name" autocomplete="off" class="hidden w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+        <input id="adminEmail" type="email" placeholder="Admin Email" autocomplete="off" required class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+        <div class="relative">
+          <input id="adminPassword" type="password" placeholder="Password" autocomplete="new-password" required class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 pr-16 text-sm" />
+          <button type="button" onclick="toggleAdminPass('adminPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-cyan-300 hover:text-white font-mono-tech">Show</button>
+        </div>
+        <input id="adminSecret" type="password" placeholder="Invite Code (INFINITY-ADMIN-2026)" autocomplete="new-password" class="hidden w-full bg-[#0C0E16] border border-amber-500/40 rounded-xl px-4 py-2.5 text-sm" />
+        <p id="adminAuthError" class="text-xs text-rose-400 hidden"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 font-semibold text-sm">Enter Command Center</button>
+      </form>
+
+      <p class="text-xs text-slate-300 mt-4 text-center">
+        <button type="button" onclick="toggleAdminRegister()" id="toggleAdminModeBtn" class="text-cyan-300 underline">First-time Admin? Register with Invite Code</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- ADMIN COMMAND CENTER -->
+  <div id="adminDashboard" class="hidden">
+    <header class="border-b border-white/10 bg-[#141724] px-4 sm:px-6 py-4 flex flex-wrap gap-3 justify-between items-center sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/95 px-2.5 py-1 rounded-xl">
+          <img src="/logo.png" alt="Infinity Media" class="h-8 w-auto object-contain" />
+        </div>
+        <span class="font-bold text-sm sm:text-base">INFINITY MEDIA &mdash; ADMIN CONSOLE</span>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Live Sync Active</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="/index.html" target="_blank" class="text-cyan-300 underline">Open Client Site &nearr;</a>
+        <span id="adminUserLabel" class="text-slate-300 hidden sm:inline"></span>
+        <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600/30 font-semibold">Logout</button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
+      <!-- KPI Row (Restored Collected Revenue + Pending Pipeline) -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="panel-card rounded-2xl p-4 sm:p-5">
+          <span class="text-xs text-slate-300">Total Briefs</span>
+          <p id="kpiTotalInquiries" class="text-2xl sm:text-3xl font-bold mt-1">0</p>
+        </div>
+        <div class="panel-card rounded-2xl p-4 sm:p-5">
+          <span class="text-xs text-slate-300">Paid Orders</span>
+          <p id="kpiPaidOrders" class="text-2xl sm:text-3xl font-bold text-emerald-300 mt-1">0</p>
+        </div>
+        <div class="panel-card rounded-2xl p-4 sm:p-5 border-cyan-500/30">
+          <span class="text-xs text-cyan-300 font-semibold">Collected Revenue</span>
+          <p id="kpiRevenue" class="text-xl sm:text-2xl font-bold text-cyan-300 mt-1">KES 0</p>
+          <span id="kpiRevenueUsd" class="text-[11px] text-slate-400 font-mono-tech">~$0 USD</span>
+        </div>
+        <div class="panel-card rounded-2xl p-4 sm:p-5 border-amber-500/30">
+          <span class="text-xs text-amber-300 font-semibold">Pending Pipeline</span>
+          <p id="kpiPendingRevenue" class="text-xl sm:text-2xl font-bold text-amber-300 mt-1">KES 0</p>
+          <span id="kpiUnseenDeliveries" class="text-[11px] text-slate-400 font-mono-tech">0 unseen files</span>
+        </div>
+        <div class="panel-card rounded-2xl p-4 sm:p-5 col-span-2 lg:col-span-1">
+          <span class="text-xs text-slate-300">Case Studies</span>
+          <p id="kpiProjects" class="text-2xl sm:text-3xl font-bold text-violet-300 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <button onclick="switchTab('inquiries')" id="tabBtnInquiries" class="px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white">Client Briefs &amp; File Delivery</button>
+        <button onclick="switchTab('revenue')" id="tabBtnRevenue" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15">Revenue &amp; Ledger</button>
+        <button onclick="switchTab('projects')" id="tabBtnProjects" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15">Case Study Gallery</button>
+        <button onclick="switchTab('packages')" id="tabBtnPackages" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15">Design Packages &amp; Rates</button>
+        <button onclick="switchTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15">Hero, Visuals &amp; Credentials</button>
+      </div>
+
+      <!-- TAB 1: CLIENT INQUIRIES -->
+      <section id="tabInquiries" class="space-y-4">
+        <div id="adminInquiriesList" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 2: REVENUE & FINANCIAL LEDGER -->
+      <section id="tabRevenue" class="hidden space-y-6">
+        <div class="panel-card rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-cyan-300">Studio Revenue Breakdown by Package</h2>
+              <p class="text-xs text-slate-300">Live earnings calculated from Paid orders vs. Pending client briefs.</p>
+            </div>
+            <span id="revenueSummaryBadge" class="font-mono-tech text-xs px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Total Collected: KES 0</span>
+          </div>
+          <div id="revenuePackageCards" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="panel-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-base font-bold">Order Payment &amp; Delivery Ledger</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-400 font-mono-tech uppercase">
+                  <th class="py-2.5 pr-4">Ticket</th>
+                  <th class="py-2.5 pr-4">Client</th>
+                  <th class="py-2.5 pr-4">Package</th>
+                  <th class="py-2.5 pr-4">Rate (KES)</th>
+                  <th class="py-2.5 pr-4">Payment</th>
+                  <th class="py-2.5 pr-4">Client Seen File</th>
+                </tr>
+              </thead>
+              <tbody id="revenueLedgerBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CASE STUDY PORTFOLIO -->
+      <section id="tabProjects" class="hidden grid lg:grid-cols-3 gap-6">
+        <div class="panel-card rounded-2xl p-6 h-fit">
+          <h2 id="caseFormTitle" class="text-lg font-bold mb-1">Add Case Study</h2>
+          <p class="text-xs text-slate-300 mb-4">Upload a primary cover and optional extra gallery angles.</p>
+          <form id="addProjectForm" class="space-y-3">
+            <input type="hidden" id="editProjectId" value="" />
+            <input id="projTitle" type="text" placeholder="Project Title" required class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="projCategory" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-3 py-2.5 text-xs">
+                <option value="Brand Identity">Brand Identity</option>
+                <option value="Key Art & Composites">Key Art &amp; Composites</option>
+                <option value="Print & Flyers">Print &amp; Flyers</option>
+                <option value="Apparel & Merch">Apparel &amp; Merch</option>
+              </select>
+              <select id="projVisibility" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-3 py-2.5 text-xs">
+                <option value="Public">Public (Live)</option>
+                <option value="Private">Private (Hidden)</option>
+              </select>
+            </div>
+            <input id="projClient" type="text" placeholder="Client / Context" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2 text-sm" />
+            <input id="projTools" type="text" placeholder="Tools (comma-separated)" value="Adobe Photoshop, Adobe Illustrator" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2 text-xs font-mono-tech" />
+
+            <div class="p-3 rounded-xl bg-[#0C0E16] border border-white/15 space-y-2">
+              <label class="block text-xs font-semibold text-cyan-300">Primary Cover Artwork *</label>
+              <input id="projImageFile" type="file" accept="image/*" class="w-full text-xs text-slate-300" />
+              <input id="projImageUrl" type="text" placeholder="Or paste primary image URL..." class="w-full bg-[#141724] border border-white/15 rounded-lg px-3 py-1.5 text-xs" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#0C0E16] border border-white/15 space-y-2">
+              <label class="block text-xs font-semibold text-violet-300">Additional Gallery Angles (Optional)</label>
+              <input id="projGalleryFiles" type="file" accept="image/*" multiple class="w-full text-xs text-slate-300" />
+              <div id="existingGalleryList" class="hidden flex flex-wrap gap-2 pt-2 border-t border-white/10"></div>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+              <input id="projFeatured" type="checkbox" checked class="accent-violet-600" />
+              <span>Highlight with FEATURED badge</span>
+            </label>
+            <textarea id="projDesc" rows="3" placeholder="Case study notes..." required class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm"></textarea>
+            <div class="flex gap-2">
+              <button type="submit" id="saveCaseBtn" class="flex-1 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 font-semibold text-sm">Publish Case Study</button>
+              <button type="button" id="cancelEditBtn" onclick="resetCaseStudyForm()" class="hidden px-4 py-2.5 rounded-xl bg-white/10 text-xs">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 panel-card rounded-2xl p-6">
+          <h2 class="text-lg font-bold mb-4">Manage Published Case Studies</h2>
+          <div id="adminProjectsList" class="grid sm:grid-cols-2 gap-4 items-start"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PACKAGES & PRICING -->
+      <section id="tabPackages" class="hidden space-y-4">
+        <div class="panel-card rounded-2xl p-6">
+          <h2 class="text-lg font-bold mb-1">Studio Design Packages &amp; Rates</h2>
+          <p class="text-xs text-slate-300 mb-6">Edit tier names, KES/USD rates, and deliverables.</p>
+          <div id="adminPackagesGrid" class="grid lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HERO, VISUALS & CREDENTIALS -->
+      <section id="tabSettings" class="hidden space-y-6">
+        <form id="settingsForm" class="space-y-6">
+          <div class="panel-card rounded-2xl p-6 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold">Hero 4-Slot Showcase Manager</h2>
+              <p class="text-xs text-slate-300">Replace images, badges, and titles for the 4 showcase cards on the home page.</p>
+            </div>
+            <div id="heroSlotsAdminGrid" class="grid md:grid-cols-2 gap-6"></div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="panel-card rounded-2xl p-6 space-y-4">
+              <h3 class="text-lg font-bold text-violet-300">Availability Pill &amp; Hero Headline</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">Availability Status Text</label>
+                  <input id="setStatus" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">Studio Location Tag</label>
+                  <input id="setLocation" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">Hero Main Headline</label>
+                <input id="setHeroHeadline" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">Hero Short Tagline</label>
+                <textarea id="setHeroSubheadline" rows="2" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm"></textarea>
+              </div>
+            </div>
+
+            <div class="panel-card rounded-2xl p-6 space-y-4">
+              <h3 class="text-lg font-bold text-amber-300">Studio Credential Cards</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">FOUNDER NAME</label>
+                  <input id="setFounderName" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">FOUNDER ROLE</label>
+                  <input id="setFounderRole" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">PRIMARY SUITE</label>
+                  <input id="setSuiteName" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">SUITE DETAIL</label>
+                  <input id="setSuiteDetail" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">PUBLISHED WORKS SUB</label>
+                  <input id="setPubSub" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">DELIVERY STANDARD</label>
+                  <input id="setDelStd" type="text" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+              </div>
+              <input id="setDelSub" type="hidden" />
+            </div>
+          </div>
+
+          <div class="panel-card rounded-2xl p-6 space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-cyan-300">Studio Contact &amp; Estimated Budget Range</h3>
+              <p class="text-xs text-slate-300">Configure your studio email, phone/WhatsApp number, and the Estimated Budget Range options on the client form.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">Company Email Address</label>
+                <input id="setStudioEmail" type="email" value="infinitymedia226@gmail.com" placeholder="infinitymedia226@gmail.com" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">Phone / WhatsApp Number</label>
+                <input id="setStudioPhone" type="text" placeholder="+254 7XX XXX XXX" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Estimated Budget Ranges (One range per line)</label>
+              <textarea id="setBudgetRangeLines" rows="4" placeholder="KES 5,000 - 14,999&#10;KES 15,000 - 20,000&#10;KES 25,000 - 35,000&#10;KES 50,000+" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-xs font-mono-tech"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Infinity Bot Default Greeting</label>
+              <textarea id="setBotGreeting" rows="2" class="w-full bg-[#0C0E16] border border-white/15 rounded-xl px-4 py-2.5 text-sm"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm shadow-lg hover:opacity-95 transition">
+            Save &amp; Sync All Visuals &amp; Credentials Live
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- IN-BROWSER ATTACHMENT / FILE PREVIEW MODAL -->
+  <div id="adminAttachmentModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAttachmentPreview()">
+    <div class="bg-[#141724] border border-white/15 rounded-2xl max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-3.5 border-b border-white/10 flex justify-between items-center gap-3">
+        <div>
+          <span id="previewModalLabel" class="font-mono-tech text-[10px] uppercase tracking-wider text-cyan-300 block">Client Reference Asset</span>
+          <h3 id="previewModalFilename" class="font-bold text-sm text-white truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="previewModalDownloadBtn" href="#" download="" class="px-3.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white">Download</a>
+          <button onclick="closeAttachmentPreview()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-lg leading-none">&times;</button>
+        </div>
+      </div>
+      <div id="previewModalBody" class="p-4 bg-[#080A10] flex-1 overflow-auto flex items-center justify-center min-h-[320px]"></div>
+    </div>
+  </div>
+
+  <script>
+    let adminUser = JSON.parse(localStorage.getItem('im_admin_user') || 'null');
+    let isAdminReg = false;
+    let currentState = { settings: {}, packages: [], projects: [], inquiries: [] };
+    let editingProjectGallery = [];
+    let heroDraftSlots = [];
+
+    function toggleAdminPass(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function switchTab(tab) {
+      ['Inquiries', 'Revenue', 'Projects', 'Packages', 'Settings'].forEach(t => {
+        const key = t.toLowerCase();
+        document.getElementById(`tab${t}`).classList.toggle('hidden', key !== tab);
+        document.getElementById(`tabBtn${t}`).className = key === tab
+          ? 'px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white'
+          : 'px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15';
+      });
+    }
+
+    function isImageFile(name = '', url = '') {
+      return /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(name) || url.startsWith('data:image/');
+    }
+
+    function isPdfFile(name = '', url = '') {
+      return /\.pdf$/i.test(name) || url.startsWith('data:application/pdf');
+    }
+
+    function openAttachmentPreview(inquiryId, sourceType) {
+      const item = (currentState.inquiries || []).find(x => Number(x.id) === Number(inquiryId));
+      if (!item) return;
+
+      const isCompleted = sourceType === 'completed';
+      const fileName = isCompleted ? item.completedFileName : item.attachmentName;
+      const fileUrl = isCompleted ? item.completedFileUrl : item.attachmentUrl;
+      if (!fileUrl) return;
+
+      document.getElementById('previewModalLabel').textContent = isCompleted
+        ? `Completed Studio Deliverable • ${item.clientName}`
+        : `Client Uploaded Reference • ${item.clientName}`;
+      document.getElementById('previewModalFilename').textContent = fileName || 'Attachment';
+
+      const dlBtn = document.getElementById('previewModalDownloadBtn');
+      dlBtn.href = fileUrl;
+      dlBtn.setAttribute('download', fileName || 'file');
+
+      const body = document.getElementById('previewModalBody');
+      if (isImageFile(fileName, fileUrl)) {
+        body.innerHTML = `<img src="${fileUrl}" alt="${fileName}" class="max-h-[72vh] w-auto object-contain rounded-lg mx-auto shadow-xl" />`;
+      } else if (isPdfFile(fileName, fileUrl)) {
+        body.innerHTML = `<iframe src="${fileUrl}" class="w-full h-[72vh] rounded-lg border border-white/10 bg-white"></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="text-center space-y-3 p-6">
+            <p class="text-sm text-slate-200">Inline browser preview is unavailable for <strong>${fileName}</strong>.</p>
+            <a href="${fileUrl}" download="${fileName}" class="inline-block px-5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-semibold">Download File to Inspect</a>
+          </div>
+        `;
+      }
+
+      document.getElementById('adminAttachmentModal').classList.remove('hidden');
+    }
+
+    function closeAttachmentPreview() {
+      document.getElementById('adminAttachmentModal').classList.add('hidden');
+      document.getElementById('previewModalBody').innerHTML = '';
+    }
+
+    function toggleAdminRegister() {
+      isAdminReg = !isAdminReg;
+      document.getElementById('adminName').classList.toggle('hidden', !isAdminReg);
+      document.getElementById('adminSecret').classList.toggle('hidden', !isAdminReg);
+      document.getElementById('toggleAdminModeBtn').textContent = isAdminReg ? 'Back to Admin Login' : 'First-time Admin? Register with Invite Code';
+    }
+
+    document.getElementById('adminAuthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = isAdminReg ? '/api/auth/register' : '/api/auth/login';
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('adminName').value,
+          email: document.getElementById('adminEmail').value,
+          password: document.getElementById('adminPassword').value,
+          adminSecret: document.getElementById('adminSecret').value,
+          role: 'admin'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const err = document.getElementById('adminAuthError');
+        err.textContent = data.error;
+        err.classList.remove('hidden');
+        return;
+      }
+      adminUser = data.user;
+      localStorage.setItem('im_admin_user', JSON.stringify(adminUser));
+      initAdmin();
+    });
+
+    function adminLogout() {
+      localStorage.removeItem('im_admin_user');
+      location.reload();
+    }
+
+    function initAdmin() {
+      if (!adminUser) return;
+      document.getElementById('adminLoginScreen').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.remove('hidden');
+      document.getElementById('adminUserLabel').textContent = `Logged in as ${adminUser.name}`;
+      fetch('/api/state').then(r => r.json()).then(renderAdminState);
+
+      const ws = new WebSocket(`ws://${location.host}`);
+      ws.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.type === 'SYNC_STATE') renderAdminState(msg);
+      };
+    }
+
+    function renderHeroSlotsEditor() {
+      const container = document.getElementById('heroSlotsAdminGrid');
+      if (!heroDraftSlots.length) return;
+      container.innerHTML = heroDraftSlots.map((slot, idx) => `
+        <div class="p-4 rounded-2xl bg-[#0C0E16] border border-white/15 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="font-mono-tech text-xs text-cyan-300 font-bold">HERO CARD #${idx + 1}</span>
+            <label class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold cursor-pointer">
+              Replace Image
+              <input type="file" accept="image/*" class="hidden" onchange="uploadHeroSlotImage(${idx}, this)" />
+            </label>
+          </div>
+          <div class="w-full h-40 bg-[#141724] rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
+            <img src="${slot.image}" class="max-h-40 w-auto object-contain" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 uppercase mb-1">Category Badge</label>
+              <input type="text" value="${slot.badge}" oninput="heroDraftSlots[${idx}].badge = this.value" class="w-full bg-[#141724] border border-white/15 rounded-lg px-3 py-1.5 text-xs font-mono-tech text-cyan-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 uppercase mb-1">Card Title</label>
+              <input type="text" value="${slot.title}" oninput="heroDraftSlots[${idx}].title = this.value" class="w-full bg-[#141724] border border-white/15 rounded-lg px-3 py-1.5 text-xs font-semibold text-white" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function uploadHeroSlotImage(idx, inputEl) {
+      if (!inputEl.files[0]) return;
+      heroDraftSlots[idx].image = await readFileAsDataURL(inputEl.files[0]);
+      renderHeroSlotsEditor();
+    }
+
+    function renderAdminState(state) {
+      currentState = state;
+      const inq = state.inquiries || [];
+      const pkgs = state.packages || [];
+      document.getElementById('kpiTotalInquiries').textContent = inq.length;
+      document.getElementById('kpiProjects').textContent = (state.projects || []).length;
+
+      const paidItems = inq.filter(i => i.paymentStatus === 'Paid');
+      const pendingItems = inq.filter(i => i.paymentStatus !== 'Paid');
+      document.getElementById('kpiPaidOrders').textContent = paidItems.length;
+
+      const priceMap = {};
+      const usdMap = {};
+      pkgs.forEach(p => {
+        priceMap[p.name] = Number(p.kes) || 0;
+        usdMap[p.name] = Number(p.usd) || 0;
+      });
+
+      const totalKes = paidItems.reduce((sum, item) => sum + (priceMap[item.package] || 15000), 0);
+      const totalUsd = paidItems.reduce((sum, item) => sum + (usdMap[item.package] || 115), 0);
+      const pendingKes = pendingItems.reduce((sum, item) => sum + (priceMap[item.package] || 15000), 0);
+      const unseenCount = inq.filter(i => i.completedFileName && !i.clientHasSeenFile).length;
+
+      document.getElementById('kpiRevenue').textContent = `KES ${totalKes.toLocaleString()}`;
+      document.getElementById('kpiRevenueUsd').textContent = `~$${totalUsd.toLocaleString()} USD`;
+      document.getElementById('kpiPendingRevenue').textContent = `KES ${pendingKes.toLocaleString()}`;
+      document.getElementById('kpiUnseenDeliveries').textContent = `${unseenCount} unseen final file${unseenCount === 1 ? '' : 's'}`;
+      document.getElementById('revenueSummaryBadge').textContent = `Total Collected: KES ${totalKes.toLocaleString()} (~$${totalUsd.toLocaleString()})`;
+
+      // Render Revenue Breakdown Cards & Ledger
+      document.getElementById('revenuePackageCards').innerHTML = pkgs.map(pkg => {
+        const pkgPaid = paidItems.filter(i => i.package === pkg.name);
+        const pkgPending = pendingItems.filter(i => i.package === pkg.name);
+        const earned = pkgPaid.length * (Number(pkg.kes) || 0);
+        const pipeline = pkgPending.length * (Number(pkg.kes) || 0);
+        return `
+          <div class="p-4 rounded-2xl bg-[#0C0E16] border border-white/10 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm text-white">${pkg.name}</span>
+              <span class="font-mono-tech text-[11px] text-cyan-300">KES ${Number(pkg.kes).toLocaleString()}</span>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold">Collected: KES ${earned.toLocaleString()} (${pkgPaid.length} paid)</div>
+            <div class="text-xs text-amber-300">Pending: KES ${pipeline.toLocaleString()} (${pkgPending.length} unpaid)</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('revenueLedgerBody').innerHTML = inq.length ? inq.map(i => {
+        const rate = priceMap[i.package] || 15000;
+        const seenBadge = !i.completedFileName
+          ? '<span class="text-slate-500">No file uploaded</span>'
+          : (i.clientHasSeenFile
+            ? '<span class="text-emerald-300 font-semibold">✓ Seen by Client</span>'
+            : '<span class="text-amber-300 font-semibold">⏳ Unseen by Client</span>');
+        return `
+          <tr>
+            <td class="py-3 pr-4 font-mono-tech text-slate-300">#${String(i.id).slice(-4)}</td>
+            <td class="py-3 pr-4"><strong class="text-white">${i.clientName}</strong><br><span class="text-[11px] text-slate-400">${i.clientEmail}</span></td>
+            <td class="py-3 pr-4 text-violet-300 font-semibold">${i.package}</td>
+            <td class="py-3 pr-4 font-mono-tech text-white">KES ${rate.toLocaleString()}</td>
+            <td class="py-3 pr-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${i.paymentStatus === 'Paid' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${i.paymentStatus || 'Pending'}</span>
+            </td>
+            <td class="py-3 pr-4">${seenBadge}</td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="6" class="py-6 text-center text-slate-400">No client orders recorded yet.</td></tr>';
+
+      if (state.settings) {
+        const s = state.settings;
+        document.getElementById('setStatus').value = s.studioStatus || '';
+        document.getElementById('setLocation').value = s.studioLocation || '';
+        document.getElementById('setStudioEmail').value = s.studioEmail || 'infinitymedia226@gmail.com';
+        document.getElementById('setStudioPhone').value = s.studioPhone || '+254 700 000 000';
+        const ranges = Array.isArray(s.budgetRanges) && s.budgetRanges.length
+          ? s.budgetRanges
+          : ['KES 5,000 - 14,999', 'KES 15,000 - 20,000', 'KES 25,000 - 35,000', 'KES 50,000+'];
+        document.getElementById('setBudgetRangeLines').value = ranges.join('\n');
+        document.getElementById('setHeroHeadline').value = s.heroHeadline || '';
+        document.getElementById('setHeroSubheadline').value = s.heroSubheadline || '';
+        document.getElementById('setFounderName').value = s.founderName || '';
+        document.getElementById('setFounderRole').value = s.founderRole || '';
+        document.getElementById('setSuiteName').value = s.primarySuite || '';
+        document.getElementById('setSuiteDetail').value = s.suiteDetail || '';
+        document.getElementById('setPubSub').value = s.publishedSubtitle || '';
+        document.getElementById('setDelStd').value = s.deliveryStandard || '';
+        document.getElementById('setDelSub').value = s.deliveryDetail || '';
+        document.getElementById('setBotGreeting').value = s.botGreeting || '';
+        if (s.heroShowcase && !heroDraftSlots.length) {
+          heroDraftSlots = JSON.parse(JSON.stringify(s.heroShowcase));
+          renderHeroSlotsEditor();
+        }
+      }
+
+      // Render Client Briefs with Direct In-Browser Attachment Preview & Client Seen Status
+      const inqList = document.getElementById('adminInquiriesList');
+      inqList.innerHTML = inq.length ? inq.map(i => {
+        const refIsImg = isImageFile(i.attachmentName, i.attachmentUrl);
+        const delivIsImg = isImageFile(i.completedFileName, i.completedFileUrl);
+        return `
+        <div class="panel-card rounded-2xl p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap justify-between items-start gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-white text-base">${i.clientName}</span>
+                <span class="text-xs text-slate-300">(${i.clientEmail})</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 font-semibold">${i.package}</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">${i.timeline || 'Flexible'}</span>
+                ${i.completedFileName ? (
+                  i.clientHasSeenFile
+                    ? '<span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">✓ Client Seen &amp; Downloaded</span>'
+                    : '<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">⏳ Client Has Not Seen File Yet</span>'
+                ) : ''}
+              </div>
+              <p class="text-sm text-slate-100 mt-2">${i.details}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Submitted: ${i.timestamp} &bull; Budget: ${i.budget || 'Standard'} &bull; Package Value: KES ${(priceMap[i.package] || 15000).toLocaleString()}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="updateInquiry(${i.id}, { status: this.value })" class="bg-[#0C0E16] border border-white/15 rounded-xl px-3 py-2 text-xs font-semibold">
+                <option value="New" ${i.status==='New'?'selected':''}>Status: New</option>
+                <option value="In Design" ${i.status==='In Design'?'selected':''}>Status: In Design</option>
+                <option value="Proof Sent" ${i.status==='Proof Sent'?'selected':''}>Status: Proof Sent</option>
+                <option value="Completed" ${i.status==='Completed'?'selected':''}>Status: Completed</option>
+              </select>
+              <select onchange="updateInquiry(${i.id}, { paymentStatus: this.value })" class="bg-[#0C0E16] border border-white/15 rounded-xl px-3 py-2 text-xs font-semibold ${i.paymentStatus==='Paid'?'text-emerald-300':'text-amber-300'}">
+                <option value="Pending" ${i.paymentStatus!=='Paid'?'selected':''}>Payment: Pending</option>
+                <option value="Paid" ${i.paymentStatus==='Paid'?'selected':''}>Payment: Paid</option>
+              </select>
+              <button onclick="deleteInquiry(${i.id})" class="px-3 py-2 rounded-xl bg-rose-600/20 text-rose-300 text-xs hover:bg-rose-600/30">Delete</button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3 pt-3 border-t border-white/10">
+            <!-- Client Reference Attachment with Direct Website Preview -->
+            <div class="p-3.5 rounded-xl bg-[#0C0E16] border border-white/10 text-xs space-y-2.5">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400 font-mono-tech uppercase">Client Reference Upload</span>
+                ${i.attachmentName ? '<span class="text-[11px] text-cyan-300 font-semibold">● Attached</span>' : ''}
+              </div>
+              ${i.attachmentName ? `
+                <div class="flex items-center gap-3">
+                  ${refIsImg && i.attachmentUrl ? `
+                    <img src="${i.attachmentUrl}" onclick="openAttachmentPreview(${i.id}, 'reference')" alt="${i.attachmentName}" class="w-16 h-16 rounded-lg object-cover border border-white/20 cursor-pointer hover:border-cyan-400 shrink-0" />
+                  ` : `
+                    <div onclick="openAttachmentPreview(${i.id}, 'reference')" class="w-16 h-16 rounded-lg bg-[#141724] border border-white/15 flex items-center justify-center text-cyan-300 font-mono-tech text-[10px] cursor-pointer hover:border-cyan-400 shrink-0">PDF/FILE</div>
+                  `}
+                  <div class="min-w-0 flex-1 space-y-2">
+                    <p class="text-cyan-300 font-semibold truncate" title="${i.attachmentName}">📎 ${i.attachmentName}</p>
+                    <div class="flex flex-wrap gap-2">
+                      ${i.attachmentUrl ? `<button type="button" onclick="openAttachmentPreview(${i.id}, 'reference')" class="px-3 py-1 rounded-lg bg-cyan-500 text-black hover:bg-cyan-400 font-semibold">View on Site</button>` : ''}
+                      ${i.attachmentUrl ? `<a href="${i.attachmentUrl}" download="${i.attachmentName}" class="px-3 py-1 rounded-lg bg-white/10 text-slate-200 hover:bg-white/20 font-semibold">Download</a>` : ''}
+                    </div>
+                  </div>
+                </div>
+              ` : '<span class="text-slate-500 italic block">No reference attached by client.</span>'}
+            </div>
+
+            <!-- Completed Studio Deliverable Upload + Seen Tracking -->
+            <div class="p-3.5 rounded-xl bg-[#0C0E16] border border-violet-500/30 text-xs space-y-2.5">
+              <div class="flex justify-between items-center">
+                <span class="text-violet-300 font-mono-tech uppercase">Completed Deliverable</span>
+                ${i.completedFileName ? `<span class="text-[11px] font-semibold ${i.clientHasSeenFile ? 'text-emerald-300' : 'text-amber-300'}">${i.clientHasSeenFile ? '✓ Seen by Client' : '⏳ Unseen by Client'}</span>` : ''}
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${delivIsImg && i.completedFileUrl ? `<img src="${i.completedFileUrl}" onclick="openAttachmentPreview(${i.id}, 'completed')" class="w-12 h-12 rounded-lg object-cover border border-white/20 cursor-pointer shrink-0" />` : ''}
+                  <div class="min-w-0">
+                    <span class="text-slate-200 truncate block">${i.completedFileName ? `🎉 ${i.completedFileName}` : 'No final file uploaded yet'}</span>
+                    ${i.completedFileUrl ? `<button type="button" onclick="openAttachmentPreview(${i.id}, 'completed')" class="text-[11px] text-cyan-300 underline mt-0.5">Preview Sent File</button>` : ''}
+                  </div>
+                </div>
+                <label class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-semibold cursor-pointer shrink-0">
+                  ${i.completedFileName ? 'Replace File' : 'Upload Final File'}
+                  <input type="file" class="hidden" onchange="uploadDeliverableFile(${i.id}, this)" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="flex gap-2">
+              <input id="reply-${i.id}" type="text" value="${i.adminReply || ''}" placeholder="Public studio reply..." class="flex-1 bg-[#0C0E16] border border-white/15 rounded-xl px-3 py-2 text-xs" />
+              <button onclick="updateInquiry(${i.id}, { adminReply: document.getElementById('reply-${i.id}').value })" class="px-3 py-2 rounded-xl bg-cyan-500 text-black font-semibold text-xs">Send</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="note-${i.id}" type="text" value="${i.privateNote || ''}" placeholder="Private studio note..." class="flex-1 bg-[#0C0E16] border border-amber-500/20 rounded-xl px-3 py-2 text-xs text-amber-200" />
+              <button onclick="updateInquiry(${i.id}, { privateNote: document.getElementById('note-${i.id}').value })" class="px-3 py-2 rounded-xl bg-white/10 text-xs">Save Note</button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('') : '<div class="panel-card rounded-2xl p-8 text-center text-sm text-slate-400">No client briefs submitted yet.</div>';
+
+      document.getElementById('adminProjectsList').innerHTML = (state.projects || []).map(p => {
+        const extraPhotosCount = (p.gallery || []).length;
+        return `
+          <div class="bg-[#0C0E16] border border-white/10 rounded-xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="bg-[#080A10] relative flex items-center justify-center">
+                ${p.image ? `<img src="${p.image}" class="w-full h-auto object-cover" />` : '<div class="py-12 text-xs text-slate-500">Vector Title Card</div>'}
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-mono-tech ${p.visibility === 'Private' ? 'text-amber-300' : 'text-emerald-300'}">${p.visibility || 'Public'}</span>
+              </div>
+              <div class="p-4">
+                <span class="text-[11px] font-mono-tech text-cyan-300 uppercase">${p.category} ${extraPhotosCount ? `(+${extraPhotosCount} photos)` : ''}</span>
+                <h4 class="font-bold text-sm mt-0.5">${p.title}</h4>
+              </div>
+            </div>
+            <div class="px-4 pb-4 flex gap-2">
+              <button onclick="startEditProject(${p.id})" class="flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs">Edit</button>
+              <button onclick="deleteProject(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 text-xs hover:bg-rose-600/30">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('adminPackagesGrid').innerHTML = pkgs.map(pkg => `
+        <div class="bg-[#0C0E16] border border-white/15 rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="font-mono-tech text-xs text-cyan-300 font-bold">TIER #${pkg.id}</span>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300">
+              <input id="pkgFeat-${pkg.id}" type="checkbox" ${pkg.featured ? 'checked' : ''} class="accent-violet-600" />
+              <span>Most Popular</span>
+            </label>
+          </div>
+          <input id="pkgTag-${pkg.id}" type="text" value="${pkg.tag}" class="w-full bg-[#141724] border border-white/15 rounded-xl px-3 py-2 text-xs" />
+          <input id="pkgName-${pkg.id}" type="text" value="${pkg.name}" class="w-full bg-[#141724] border border-white/15 rounded-xl px-3 py-2 text-sm font-bold" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="pkgKes-${pkg.id}" type="number" value="${pkg.kes}" class="w-full bg-[#141724] border border-white/15 rounded-xl px-3 py-2 text-xs" />
+            <input id="pkgUsd-${pkg.id}" type="number" value="${pkg.usd}" class="w-full bg-[#141724] border border-white/15 rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <textarea id="pkgDeliv-${pkg.id}" rows="4" class="w-full bg-[#141724] border border-white/15 rounded-xl px-3 py-2 text-xs">${pkg.deliverables.join('\n')}</textarea>
+          <button onclick="savePackage(${pkg.id})" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold">Save Package</button>
+        </div>
+      `).join('');
+    }
+
+    async function uploadDeliverableFile(inquiryId, inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const fileDataUrl = await readFileAsDataURL(file);
+      await updateInquiry(inquiryId, {
+        completedFileName: file.name,
+        completedFileUrl: fileDataUrl,
+        status: 'Completed'
+      });
+    }
+
+    async function savePackage(id) {
+      await fetch(`/api/admin/packages/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tag: document.getElementById(`pkgTag-${id}`).value,
+          name: document.getElementById(`pkgName-${id}`).value,
+          kes: Number(document.getElementById(`pkgKes-${id}`).value),
+          usd: Number(document.getElementById(`pkgUsd-${id}`).value),
+          featured: document.getElementById(`pkgFeat-${id}`).checked,
+          deliverables: document.getElementById(`pkgDeliv-${id}`).value.split('\n').map(s => s.trim()).filter(Boolean)
+        })
+      });
+      alert('Package pricing & deliverables updated live!');
+    }
+
+    function renderExistingGalleryThumbnails() {
+      const container = document.getElementById('existingGalleryList');
+      if (!editingProjectGallery.length) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      container.innerHTML = editingProjectGallery.map((imgUrl, idx) => `
+        <div class="relative w-14 h-14 rounded-lg overflow-hidden border border-white/20 bg-black flex items-center justify-center">
+          <img src="${imgUrl}" class="max-w-full max-h-full object-contain" />
+          <button type="button" onclick="editingProjectGallery.splice(${idx}, 1); renderExistingGalleryThumbnails()" class="absolute top-0 right-0 bg-rose-600 text-white text-[10px] w-4 h-4 flex items-center justify-center">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    function startEditProject(id) {
+      const p = currentState.projects.find(item => Number(item.id) === Number(id));
+      if (!p) return;
+      document.getElementById('editProjectId').value = p.id;
+      document.getElementById('caseFormTitle').textContent = 'Edit Case Study';
+      document.getElementById('saveCaseBtn').textContent = 'Update Case Study';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('projTitle').value = p.title;
+      document.getElementById('projCategory').value = p.category;
+      document.getElementById('projVisibility').value = p.visibility || 'Public';
+      document.getElementById('projClient').value = p.client || '';
+      document.getElementById('projTools').value = (p.tools || []).join(', ');
+      document.getElementById('projImageUrl').value = p.image || '';
+      document.getElementById('projFeatured').checked = Boolean(p.featured);
+      document.getElementById('projDesc').value = p.description;
+      editingProjectGallery = [...(p.gallery || [])];
+      renderExistingGalleryThumbnails();
+    }
+
+    function resetCaseStudyForm() {
+      document.getElementById('editProjectId').value = '';
+      document.getElementById('caseFormTitle').textContent = 'Add Case Study';
+      document.getElementById('saveCaseBtn').textContent = 'Publish Case Study';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('addProjectForm').reset();
+      editingProjectGallery = [];
+      renderExistingGalleryThumbnails();
+    }
+
+    document.getElementById('addProjectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editProjectId').value;
+      const coverInput = document.getElementById('projImageFile');
+      let primaryImage = document.getElementById('projImageUrl').value.trim();
+
+      if (coverInput.files[0]) {
+        primaryImage = await readFileAsDataURL(coverInput.files[0]);
+      }
+
+      const galleryInput = document.getElementById('projGalleryFiles');
+      const newlyUploadedGallery = [];
+      for (const file of galleryInput.files) {
+        newlyUploadedGallery.push(await readFileAsDataURL(file));
+      }
+
+      const payload = {
+        title: document.getElementById('projTitle').value,
+        category: document.getElementById('projCategory').value,
+        visibility: document.getElementById('projVisibility').value,
+        client: document.getElementById('projClient').value,
+        tools: document.getElementById('projTools').value.split(',').map(t => t.trim()).filter(Boolean),
+        image: primaryImage,
+        gallery: [...editingProjectGallery, ...newlyUploadedGallery],
+        featured: document.getElementById('projFeatured').checked,
+        description: document.getElementById('projDesc').value
+      };
+
+      if (editId) {
+        await fetch(`/api/admin/projects/${editId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        await fetch('/api/admin/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+      resetCaseStudyForm();
+    });
+
+    async function deleteProject(id) {
+      await fetch(`/api/admin/projects/${id}`, { method: 'DELETE' });
+    }
+
+    async function updateInquiry(id, payload) {
+      await fetch(`/api/admin/inquiries/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function deleteInquiry(id) {
+      await fetch(`/api/admin/inquiries/${id}`, { method: 'DELETE' });
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const budgetRanges = document.getElementById('setBudgetRangeLines').value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      await fetch('/api/admin/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          heroShowcase: heroDraftSlots,
+          studioStatus: document.getElementById('setStatus').value,
+          studioLocation: document.getElementById('setLocation').value,
+          studioEmail: document.getElementById('setStudioEmail').value.trim() || 'infinitymedia226@gmail.com',
+          studioPhone: document.getElementById('setStudioPhone').value.trim(),
+          budgetRanges,
+          heroHeadline: document.getElementById('setHeroHeadline').value,
+          heroSubheadline: document.getElementById('setHeroSubheadline').value,
+          founderName: document.getElementById('setFounderName').value,
+          founderRole: document.getElementById('setFounderRole').value,
+          primarySuite: document.getElementById('setSuiteName').value,
+          suiteDetail: document.getElementById('setSuiteDetail').value,
+          publishedSubtitle: document.getElementById('setPubSub').value,
+          deliveryStandard: document.getElementById('setDelStd').value,
+          deliveryDetail: document.getElementById('setDelSub').value,
+          botGreeting: document.getElementById('setBotGreeting').value
+        })
+      });
+      alert('All visuals, contact details, budget ranges, and credentials synced live!');
+    });
+
+    initAdmin();
+  </script>
+</body>
+</html>

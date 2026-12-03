@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFINITY MEDIA — Media &amp; Graphic Designs</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0D14;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.12), transparent 44%);
+      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+      color: #F8FAFC;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .studio-panel {
+      background: rgba(18, 21, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Interactive hover response for Studio Design Tiers */
+    .tier-card-interactive {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .tier-card-interactive:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: rgba(34, 211, 238, 0.65);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 0 26px rgba(124, 58, 237, 0.22);
+    }
+
+    .featured-tier-card {
+      background: linear-gradient(155deg, rgba(88, 28, 135, 0.42) 0%, rgba(18, 21, 32, 0.96) 52%, rgba(8, 145, 178, 0.24) 100%);
+      border: 1.5px solid #22D3EE;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.16);
+    }
+
+    .featured-tier-card:hover {
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 34px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-gradient-brand {
+      background: linear-gradient(90deg, #7C3AED 0%, #06B6D4 100%);
+    }
+
+    .btn-gradient-brand:hover {
+      filter: brightness(1.08);
+    }
+
+    /* =========================================================
+       INFINITY BOT LOGO ANIMATIONS & STAGE
+    ========================================================= */
+    @keyframes infinityBotFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: translateY(-5px) rotate(2.5deg) scale(1.05);
+      }
+    }
+
+    @keyframes infinityBotThinking {
+      0%, 100% {
+        transform: translateY(0px) rotate(-7deg) scale(1.04);
+      }
+      50% {
+        transform: translateY(-6px) rotate(7deg) scale(1.12);
+      }
+    }
+
+    @keyframes infinityBotPulseRing {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.65;
+      }
+      70% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    .bot-logo-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+    }
+
+    .bot-logo-stage::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.5), rgba(139, 92, 246, 0.2) 65%, transparent 75%);
+      animation: infinityBotPulseRing 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .bot-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 9999px;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5));
+      animation: infinityBotFloat 3.4s ease-in-out infinite;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .bot-logo-stage:hover .bot-logo-img {
+      transform: scale(1.12) rotate(4deg);
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.8));
+    }
+
+    .bot-logo-img.is-thinking {
+      animation: infinityBotThinking 0.9s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.85));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bot-logo-stage::before,
+      .bot-logo-img,
+      .bot-logo-img.is-thinking,
+      .tier-card-interactive {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-500 selection:text-white">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0D14]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow">
+          <img src="/logo.png" alt="Infinity Media" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-wide uppercase block leading-none text-white">INFINITY MEDIA</span>
+          <span class="font-mono-tech text-[10px] text-slate-400 uppercase tracking-widest block mt-0.5">MEDIA &amp; GRAPHIC DESIGNS</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#capabilities" class="hover:text-white transition">Capabilities</a>
+        <a href="#work" class="hover:text-white transition">Case Studies</a>
+        <a href="#packages" class="hover:text-white transition">Packages</a>
+        <a href="#workflow" class="hover:text-white transition">Process</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="profileIconBtn"
+          type="button"
+          onclick="openProfileOrAuth()"
+          aria-label="Client Profile"
+          title="Client Profile & Orders"
+          class="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-violet-600/25 hover:bg-violet-600/35 border border-violet-400/30 text-xs font-semibold text-white transition cursor-pointer"
+        >
+          <span id="profileNavInitials" class="w-5 h-5 rounded-full bg-violet-600 text-[10px] font-bold flex items-center justify-center text-white">IM</span>
+          <span id="profileBtnLabel">Hi, Infinity</span>
+          <span id="unseenFilesDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="capabilities" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full studio-panel text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="heroStatusText" class="text-emerald-300 font-medium">Available for New Projects</span>
+          <span class="text-slate-500">&bull;</span>
+          <span id="heroLocationText" class="text-slate-300 font-mono-tech">Nyeri, Kenya</span>
+        </div>
+
+        <h1 id="heroHeadlineText" class="text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-white">
+          High-Impact Brand Identities, Print Layouts &amp; Custom Merch.
+        </h1>
+
+        <p id="heroSubheadlineText" class="text-sm text-slate-300 leading-relaxed max-w-md">
+          Precision Adobe Illustrator &amp; Photoshop design crafted to command attention and convert.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#brief" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs sm:text-sm font-semibold transition shadow">
+            Start Custom Order
+          </a>
+          <button type="button" onclick="toggleInfinityBot(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl studio-panel hover:border-cyan-400/40 text-xs sm:text-sm font-medium text-slate-200 transition cursor-pointer">
+            <span class="bot-logo-stage w-5 h-5">
+              <img src="/bot-logo.png" alt="Infinity Bot" class="bot-logo-img" />
+            </span>
+            <span>Ask Infinity Bot</span>
+          </button>
+        </div>
+
+        <!-- Instant Studio Advisor Card -->
+        <div class="studio-panel rounded-2xl p-4 sm:p-5 space-y-3 mt-2">
+          <div class="flex items-center justify-between text-[11px] font-mono-tech">
+            <span class="text-cyan-300 uppercase tracking-wider">// INSTANT STUDIO ADVISOR</span>
+            <span class="text-emerald-400">&bull; Online</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Not sure whether you need <strong class="text-white">Brand Starter</strong>, <strong class="text-white">Promo &amp; Print Pro</strong>, or <strong class="text-white">Full Studio Suite</strong>? Chat with Infinity Bot or reach us directly.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="quickAdvisorPrompt('Tell me about your Logo Design package')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-200 transition">Logo Design</button>
+            <button type="button" onclick="quickAdvisorPrompt('Tell me about Posters & Flyers')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-200 transition">Posters &amp; Flyers</button>
+            <button type="button" onclick="quickAdvisorPrompt('Tell me about Custom Merch')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-200 transition">Custom Merch</button>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-slate-300">
+            <a id="advisorEmailLink" href="mailto:infinitymedia226@gmail.com" class="hover:text-cyan-300 transition">&#9993; infinitymedia226@gmail.com</a>
+            <a id="advisorPhoneLink" href="tel:+254711628277" class="text-rose-300 hover:text-rose-200 transition">&#9742; +254 711628277</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 4-Slot Hero Showcase Grid (Aspect-Ratio Fitted) -->
+      <div id="heroShowcaseGrid" class="lg:col-span-7 grid sm:grid-cols-2 gap-4 items-start"></div>
+    </div>
+  </section>
+
+  <!-- SECTION DIVIDER + 4-COLUMN CREDENTIAL STRIP -->
+  <div class="border-t border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="studio-panel rounded-2xl px-5 py-4">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-violet-300 font-semibold block">FOUNDER &amp; LEAD</span>
+          <p id="credFounderName" class="font-bold text-base sm:text-lg text-white mt-1.5">Eugene M. Maingi</p>
+          <span id="credFounderRole" class="text-xs text-slate-400 block mt-0.5">Creative Director &amp; Designer</span>
+        </div>
+        <div class="studio-panel rounded-2xl px-5 py-4">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-cyan-300 font-semibold block">PRIMARY SUITE</span>
+          <p id="credSuiteName" class="font-bold text-base sm:text-lg text-white mt-1.5">Photoshop &amp; Illustrator</p>
+          <span id="credSuiteDetail" class="text-xs text-slate-400 block mt-0.5">Compositing, Retouching &amp; Precision Vector</span>
+        </div>
+        <div class="studio-panel rounded-2xl px-5 py-4">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-amber-300 font-semibold block">PUBLISHED WORKS</span>
+          <p id="credPubCount" class="font-bold text-base sm:text-lg text-white mt-1.5">4 Case Studies</p>
+          <span id="credPubSub" class="text-xs text-slate-400 block mt-0.5">Verified Commercial &amp; Print</span>
+        </div>
+        <div class="studio-panel rounded-2xl px-5 py-4">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-emerald-300 font-semibold block">DELIVERY STANDARD</span>
+          <p id="credDelStd" class="font-bold text-base sm:text-lg text-white mt-1.5">Like TIFF or print-ready PDF</p>
+          <span id="credDelSub" class="text-xs text-slate-400 block mt-0.5">Print &amp; Multi-Platform Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES SECTION (ADAPTIVE IMAGE BOXES FOR SQUARE & RECTANGULAR ARTWORK) -->
+  <section id="work" class="border-b border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-wrap justify-between items-end gap-4">
+        <div>
+          <span class="font-mono-tech text-xs text-amber-300 uppercase tracking-wider">// PORTFOLIO ARCHIVE</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-white">Case Studies</h2>
+        </div>
+        <div id="categoryFilterBar" class="flex flex-wrap gap-2">
+          <button onclick="filterProjects('All')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-violet-600 text-white">All</button>
+          <button onclick="filterProjects('Brand Identity')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Brand Identity</button>
+          <button onclick="filterProjects('Key Art & Composites')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Key Art &amp; Composites</button>
+          <button onclick="filterProjects('Print & Flyers')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Print &amp; Flyers</button>
+          <button onclick="filterProjects('Apparel & Merch')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Apparel &amp; Merch</button>
+        </div>
+      </div>
+
+      <div id="publicProjectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
+    </div>
+  </section>
+
+  <!-- STUDIO DESIGN TIERS (CURSOR-RESPONSIVE) -->
+  <section id="packages" class="border-b border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="font-mono-tech text-xs text-amber-300 uppercase tracking-widest">// TRANSPARENT PRICING</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Studio Design Tiers</h2>
+        <p class="text-xs sm:text-sm text-slate-300">
+          Select any package below to instantly populate your project brief, or ask Infinity Bot for guidance.
+        </p>
+      </div>
+
+      <div id="publicPackagesGrid" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
+    </div>
+  </section>
+
+  <!-- STUDIO WORKFLOW (FROM BRIEF TO FINAL MASTER FILES) -->
+  <section id="workflow" class="border-b border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
+      <div>
+        <span class="font-mono-tech text-xs text-emerald-300 uppercase tracking-widest">// STUDIO WORKFLOW</span>
+        <h2 class="text-2xl sm:text-4xl font-bold mt-1 text-white">From Brief to Final Master Files</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="studio-panel rounded-2xl p-6 space-y-2.5">
+          <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-violet-300 block">STEP 01</span>
+          <h3 class="text-lg font-bold text-white">Brief &amp; Asset Upload</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Select your package and attach sketches, moodboards, or references.
+          </p>
+        </div>
+
+        <div class="studio-panel rounded-2xl p-6 space-y-2.5">
+          <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-cyan-300 block">STEP 02</span>
+          <h3 class="text-lg font-bold text-white">Concept &amp; Vector Construction</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            We draft primary concepts and typography grids in Illustrator and Photoshop.
+          </p>
+        </div>
+
+        <div class="studio-panel rounded-2xl p-6 space-y-2.5">
+          <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-amber-300 block">STEP 03</span>
+          <h3 class="text-lg font-bold text-white">Refinement &amp; Proofing</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Collaborate directly via your client ticket with live updates and 3D mockups.
+          </p>
+        </div>
+
+        <div class="studio-panel rounded-2xl p-6 space-y-2.5">
+          <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-emerald-300 block">STEP 04</span>
+          <h3 class="text-lg font-bold text-white">Private Portal Delivery</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Download your final 300 DPI print and vector source files directly from your profile menu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT BRIEF BUILDER -->
+  <section id="brief" class="py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="studio-panel rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap justify-between items-start gap-3">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Project Brief Builder</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Configure your deliverables, timeline, budget, and reference files for an instant automated response.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            Infinity Bot Active
+          </span>
+        </div>
+
+        <form id="clientBriefForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-200 mb-1.5">Full Name or Brand *</label>
+              <input id="briefName" type="text" required value="Infinity Media" class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-200 mb-1.5">Email Address *</label>
+              <input id="briefEmail" type="email" required value="infinitymedia226@gmail.com" class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-200 mb-1.5">Service Package</label>
+              <select id="briefPackageSelect" class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-200 mb-1.5">Target Turnaround</label>
+              <select id="briefTimelineSelect" class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="Within 1 Week">Within 1 Week</option>
+                <option value="24 - 48 Hours">24 - 48 Hours</option>
+                <option value="3 - 5 Days">3 - 5 Days</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-200 mb-1.5">Estimated Budget Range</label>
+              <select id="briefBudgetSelect" class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="KES 500 - 1,000">KES 500 - 1,000</option>
+                <option value="KES 2,000 - 5,500">KES 2,000 - 5,500</option>
+                <option value="KES 15,000 - 20,000">KES 15,000 - 20,000</option>
+                <option value="KES 25,000+">KES 25,000+</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-200 mb-1.5">Upload Reference Asset *</label>
+            <div class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-3.5 py-2 text-xs text-slate-300">
+              <input id="briefAttachmentInput" type="file" accept="image/*,.pdf,.zip" class="w-full text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-slate-200 file:text-slate-900 file:font-medium hover:file:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-200 mb-1.5">Project Scope &amp; Brand Details *</label>
+            <textarea id="briefDetails" rows="4" required placeholder="Describe your logo concept, flyer sizes, apparel quantities, or preferred color palette..." class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+          </div>
+
+          <p id="briefFeedbackMsg" class="hidden text-xs font-semibold"></p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" class="flex-1 min-w-[220px] py-3 px-6 rounded-xl btn-gradient-brand text-white font-semibold text-sm shadow-lg transition cursor-pointer">
+              Submit Brief &amp; Upload Asset
+            </button>
+            <button type="button" onclick="copyBriefSummary()" id="copySummaryBtn" class="py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
+              Copy Brief Summary
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="border-t border-white/10 bg-[#090B11]/90 py-6 px-4 sm:px-6 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <p class="font-bold text-white">INFINITY MEDIA &mdash; Media &amp; Graphic Designs</p>
+        <p id="footerCopyText" class="text-slate-400 mt-0.5">Nyeri, Kenya &bull; &copy; 2026 All rights reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 font-mono-tech text-xs">
+        <a id="footerEmailPill" href="mailto:infinitymedia226@gmail.com" class="px-3.5 py-2 rounded-lg bg-[#141824] border border-white/10 text-cyan-300 hover:border-cyan-400/40 transition">
+          &#9993; infinitymedia226@gmail.com
+        </a>
+        <a id="footerPhonePill" href="tel:+254711628277" class="px-3.5 py-2 rounded-lg bg-[#141824] border border-white/10 text-rose-300 hover:border-rose-400/40 transition">
+          &#9742; +254 711628277
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING INFINITY BOT WIDGET (WITH ANIMATED BOT LOGO)
+  ========================================================= -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div id="infinityBotWindow" class="hidden w-[340px] sm:w-[380px] rounded-2xl studio-panel border border-cyan-400/35 shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 py-3.5 bg-[#0D1019] border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bot-logo-stage w-10 h-10 bg-[#121520] border border-cyan-400/35">
+            <img id="botHeaderImg" src="/bot-logo.png" alt="Infinity Bot" class="bot-logo-img p-0.5" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white leading-tight">Infinity Bot</h3>
+            <span id="botStatusLabel" class="text-[11px] text-cyan-300 font-mono-tech">Online &bull; Studio Assistant</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleInfinityBot(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-lg leading-none">&times;</button>
+      </div>
+
+      <div id="botMessagesList" class="p-4 h-72 overflow-y-auto space-y-3 text-xs bg-[#0B0D14]/85"></div>
+
+      <form id="botChatForm" class="p-3 bg-[#0D1019] border-t border-white/10 flex gap-2">
+        <input id="botChatInput" type="text" placeholder="Ask about logos, flyers, rates..." required class="flex-1 bg-[#121520] border border-white/12 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+        <button type="submit" class="px-4 py-2 rounded-xl btn-gradient-brand text-white font-semibold text-xs">Send</button>
+      </form>
+    </div>
+
+    <button
+      type="button"
+      onclick="toggleInfinityBot()"
+      aria-label="Open Infinity Bot"
+      title="Chat with Infinity Bot"
+      class="bot-logo-stage w-16 h-16 bg-[#121520] border-2 border-cyan-400/50 shadow-2xl shadow-cyan-500/25 cursor-pointer"
+    >
+      <img
+        id="botLauncherImg"
+        src="/bot-logo.png"
+        alt="Infinity Bot"
+        class="bot-logo-img p-1.5"
+      />
+    </button>
+  </div>
+
+  <!-- CLIENT AUTH MODAL -->
+  <div id="clientAuthModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeClientAuthModal()">
+    <div class="studio-panel rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 id="clientAuthTitle" class="text-lg font-bold">Client Portal Sign In</h3>
+        <button onclick="closeClientAuthModal()" class="text-slate-300 hover:text-white text-xl">&times;</button>
+      </div>
+      <form id="clientAuthForm" class="space-y-3">
+        <input id="cAuthName" type="text" placeholder="Full Name" class="hidden w-full bg-[#0D1019] border border-white/12 rounded-xl px-4 py-2.5 text-sm" />
+        <input id="cAuthEmail" type="email" placeholder="Email Address" required class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-4 py-2.5 text-sm" />
+        <input id="cAuthPass" type="password" placeholder="Password" required class="w-full bg-[#0D1019] border border-white/12 rounded-xl px-4 py-2.5 text-sm" />
+        <p id="cAuthErr" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-gradient-brand font-semibold text-sm">Continue</button>
+      </form>
+      <button type="button" onclick="toggleClientAuthMode()" id="cAuthSwitchBtn" class="w-full text-center text-xs text-cyan-300 underline">
+        New client? Create an account
+      </button>
+    </div>
+  </div>
+
+  <!-- CLIENT PROFILE & DELIVERABLES MODAL -->
+  <div id="clientOrdersModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeClientOrdersModal()">
+    <div class="studio-panel rounded-2xl max-w-2xl w-full p-6 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-violet-600/30 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold text-sm">
+            <span id="profileAvatarInitials">IM</span>
+          </div>
+          <div>
+            <h3 id="profileModalTitle" class="text-lg font-bold">Client Profile</h3>
+            <p id="clientOrdersSubtitle" class="text-xs text-slate-300"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="clientLogout()" class="text-xs text-rose-300 underline">Sign Out</button>
+          <button onclick="closeClientOrdersModal()" class="text-slate-300 hover:text-white text-xl">&times;</button>
+        </div>
+      </div>
+      <div id="clientOrdersList" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE / CASE STUDY LIGHTBOX MODAL -->
+  <div id="caseLightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeCaseLightbox()">
+    <div class="studio-panel rounded-2xl max-w-3xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-white/10 flex justify-between items-center gap-3">
+        <div class="min-w-0">
+          <span id="lbCategory" class="font-mono-tech text-[10px] uppercase text-cyan-300 block"></span>
+          <h3 id="lbTitle" class="font-bold text-base text-white truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="lbOrderSimilarBtn" class="px-4 py-2 rounded-xl btn-gradient-brand text-white text-xs font-semibold shadow transition cursor-pointer">
+            Order Similar Design &rarr;
+          </button>
+          <button onclick="closeCaseLightbox()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-lg leading-none">&times;</button>
+        </div>
+      </div>
+      <div id="lbBody" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    let appState = { settings: {}, packages: [], projects: [], inquiries: [] };
+    let activeCategory = 'All';
+    let clientUser = JSON.parse(localStorage.getItem('im_client_user') || 'null');
+    let isClientRegister = false;
+    let botGreeted = false;
+
+    function getTwoNameInitials(fullName) {
+      const parts = String(fullName || 'Infinity Media')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      if (parts.length === 1) {
+        return parts[0].slice(0, 2).toUpperCase();
+      }
+      return 'IM';
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =========================================================
+       ORDER SIMILAR DESIGN + BRIEF AUTO-FILL
+    ========================================================= */
+    function orderSimilarDesign(designTitle, category = '') {
+      closeCaseLightbox();
+      const briefSection = document.getElementById('brief');
+      const detailsInput = document.getElementById('briefDetails');
+      const pkgSelect = document.getElementById('briefPackageSelect');
+
+      const searchStr = `${designTitle} ${category}`.toLowerCase();
+      if (pkgSelect && pkgSelect.options.length) {
+        if (searchStr.includes('merch') || searchStr.includes('apparel') || searchStr.includes('streetwear') || searchStr.includes('suite')) {
+          const match = [...pkgSelect.options].find(o => /full|suite|merch/i.test(o.value));
+          if (match) pkgSelect.value = match.value;
+        } else if (searchStr.includes('print') || searchStr.includes('flyer') || searchStr.includes('poster') || searchStr.includes('key art') || searchStr.includes('editorial')) {
+          const match = [...pkgSelect.options].find(o => /promo|print|pro/i.test(o.value));
+          if (match) pkgSelect.value = match.value;
+        } else if (searchStr.includes('brand') || searchStr.includes('logo') || searchStr.includes('identity') || searchStr.includes('monogram')) {
+          const match = [...pkgSelect.options].find(o => /starter|brand/i.test(o.value));
+          if (match) pkgSelect.value = match.value;
+        }
+      }
+
+      if (detailsInput) {
+        const refLine = `Similar to: "${designTitle}"${category ? ` (${category})` : ''}`;
+        if (!detailsInput.value.includes(refLine)) {
+          detailsInput.value = detailsInput.value.trim()
+            ? `${refLine}\n\n${detailsInput.value}`
+            : `${refLine}\n`;
+        }
+      }
+
+      if (briefSection) {
+        briefSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => detailsInput && detailsInput.focus(), 450);
+      }
+    }
+
+    function copyBriefSummary() {
+      const summary = [
+        `Name/Brand: ${document.getElementById('briefName').value}`,
+        `Email: ${document.getElementById('briefEmail').value}`,
+        `Package: ${document.getElementById('briefPackageSelect').value}`,
+        `Turnaround: ${document.getElementById('briefTimelineSelect').value}`,
+        `Budget: ${document.getElementById('briefBudgetSelect').value}`,
+        `Details: ${document.getElementById('briefDetails').value}`
+      ].join('\n');
+
+      navigator.clipboard.writeText(summary).then(() => {
+        const btn = document.getElementById('copySummaryBtn');
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    }
+
+    /* =========================================================
+       CURSOR TILT EFFECT ON STUDIO DESIGN TIERS
+    ========================================================= */
+    function bindTierCursorMotion() {
+      document.querySelectorAll('.tier-card-interactive').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = x * 7;
+          const rotateX = -y * 7;
+          card.style.transform = `translateY(-7px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.015)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* =========================================================
+       INFINITY BOT CONTROLS & ANIMATION TOGGLES
+    ========================================================= */
+    function setBotThinking(isThinking) {
+      const launcherImg = document.getElementById('botLauncherImg');
+      const headerImg = document.getElementById('botHeaderImg');
+      const statusEl = document.getElementById('botStatusLabel');
+
+      [launcherImg, headerImg].forEach(img => {
+        if (img) img.classList.toggle('is-thinking', Boolean(isThinking));
+      });
+
+      if (statusEl) {
+        statusEl.textContent = isThinking ? 'Thinking...' : 'Online • Studio Assistant';
+      }
+    }
+
+    function appendBotMessage(sender, text) {
+      const list = document.getElementById('botMessagesList');
+      const wrapper = document.createElement('div');
+      if (sender === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `<div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-violet-600 text-white leading-relaxed">${text}</div>`;
+      } else {
+        wrapper.className = 'flex items-start gap-2.5';
+        wrapper.innerHTML = `
+          <div class="bot-logo-stage w-8 h-8 bg-[#121520] border border-cyan-400/30 shrink-0 mt-0.5">
+            <img src="/bot-logo.png" alt="Infinity Bot" class="bot-logo-img p-0.5" />
+          </div>
+          <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-[#121520] border border-white/10 text-slate-100 leading-relaxed">${text}</div>
+        `;
+      }
+      list.appendChild(wrapper);
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function toggleInfinityBot(forceOpen) {
+      const win = document.getElementById('infinityBotWindow');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : win.classList.contains('hidden');
+      win.classList.toggle('hidden', !shouldOpen);
+
+      if (shouldOpen && !botGreeted) {
+        botGreeted = true;
+        const greeting = (appState.settings && appState.settings.botGreeting)
+          || 'Karibu to Infinity Media! Ask me about Brand Starter, Promo & Print Pro, or Full Studio Suite.';
+        appendBotMessage('bot', greeting);
+      }
+    }
+
+    function quickAdvisorPrompt(promptText) {
+      toggleInfinityBot(true);
+      const input = document.getElementById('botChatInput');
+      input.value = promptText;
+      document.getElementById('botChatForm').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('botChatForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('botChatInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      appendBotMessage('user', message);
+      input.value = '';
+      setBotThinking(true);
+
+      try {
+        const res = await fetch('/api/bot/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+        appendBotMessage('bot', data.reply || 'Reach us at infinitymedia226@gmail.com or fill out the Project Brief Builder below.');
+      } catch (_) {
+        appendBotMessage('bot', 'You can fill out the Project Brief Builder below or contact us at infinitymedia226@gmail.com.');
+      } finally {
+        setBotThinking(false);
+      }
+    });
+
+    /* =========================================================
+       RENDER PUBLIC STATE & LIVE SYNC
+    ========================================================= */
+    function renderPublicState(state) {
+      appState = state;
+      const s = state.settings || {};
+
+      if (s.studioStatus) document.getElementById('heroStatusText').textContent = s.studioStatus;
+      if (s.studioLocation) {
+        document.getElementById('heroLocationText').textContent = s.studioLocation;
+        document.getElementById('footerCopyText').textContent = `${s.studioLocation} • © 2026 All rights reserved.`;
+      }
+      if (s.heroHeadline) document.getElementById('heroHeadlineText').textContent = s.heroHeadline;
+      if (s.heroSubheadline) document.getElementById('heroSubheadlineText').textContent = s.heroSubheadline;
+      if (s.founderName) document.getElementById('credFounderName').textContent = s.founderName;
+      if (s.founderRole) document.getElementById('credFounderRole').textContent = s.founderRole;
+      if (s.primarySuite) document.getElementById('credSuiteName').textContent = s.primarySuite;
+      if (s.suiteDetail) document.getElementById('credSuiteDetail').textContent = s.suiteDetail;
+      if (s.publishedSubtitle) document.getElementById('credPubSub').textContent = s.publishedSubtitle;
+      if (s.deliveryStandard) document.getElementById('credDelStd').textContent = s.deliveryStandard;
+      if (s.deliveryDetail) document.getElementById('credDelSub').textContent = s.deliveryDetail;
+
+      const email = s.studioEmail || 'infinitymedia226@gmail.com';
+      const phone = s.studioPhone || '+254 711628277';
+      document.getElementById('advisorEmailLink').innerHTML = `&#9993; ${email}`;
+      document.getElementById('advisorEmailLink').href = `mailto:${email}`;
+      document.getElementById('advisorPhoneLink').innerHTML = `&#9742; ${phone}`;
+      document.getElementById('advisorPhoneLink').href = `tel:${phone.replace(/\s+/g, '')}`;
+      document.getElementById('footerEmailPill').innerHTML = `&#9993; ${email}`;
+      document.getElementById('footerEmailPill').href = `mailto:${email}`;
+      document.getElementById('footerPhonePill').innerHTML = `&#9742; ${phone}`;
+      document.getElementById('footerPhonePill').href = `tel:${phone.replace(/\s+/g, '')}`;
+
+      const budgetSelect = document.getElementById('briefBudgetSelect');
+      if (Array.isArray(s.budgetRanges) && s.budgetRanges.length) {
+        budgetSelect.innerHTML = s.budgetRanges.map(r => `<option value="${r}">${r}</option>`).join('');
+      }
+
+      // 4-Slot Hero Showcase: Adaptive container matching natural photo dimensions (1080x1080 or rectangular)
+      const slots = s.heroShowcase || [];
+      document.getElementById('heroShowcaseGrid').innerHTML = slots.map((slot, idx) => `
+        <div onclick="openHeroPreview(${idx})" class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#0D1019] cursor-pointer group shadow-xl hover:border-cyan-400/60 transition">
+          <img src="${slot.image}" alt="${slot.title}" class="w-full h-auto block object-cover group-hover:scale-[1.02] transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
+          <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-950/85 border border-white/15 text-cyan-300 absolute top-3 left-3">
+            ${slot.badge}
+          </span>
+          <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
+            <p class="font-bold text-xs sm:text-sm text-white truncate drop-shadow">${slot.title}</p>
+            <span class="text-xs font-semibold text-cyan-300 group-hover:translate-x-0.5 transition shrink-0">View &rarr;</span>
+          </div>
+        </div>
+      `).join('');
+
+      const visibleProjects = (state.projects || []).filter(p => p.visibility !== 'Private');
+      document.getElementById('credPubCount').textContent = `${visibleProjects.length} Case Studies`;
+      renderProjectsGrid(visibleProjects);
+
+      // Studio Design Tiers (Cursor-Interactive)
+      const pkgs = state.packages || [];
+      document.getElementById('publicPackagesGrid').innerHTML = pkgs.map(pkg => `
+        <div class="${pkg.featured ? 'featured-tier-card' : 'studio-panel'} tier-card-interactive rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 relative">
+          ${pkg.featured ? '<span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-cyan-400 text-slate-950 font-mono-tech text-[10px] font-bold uppercase tracking-wider shadow">MOST POPULAR</span>' : ''}
+          <div class="space-y-4">
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider ${pkg.featured ? 'text-cyan-300' : 'text-slate-400'} block">${pkg.tag}</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">${pkg.name}</h3>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold ${pkg.featured ? 'text-cyan-300' : 'text-white'}">KES ${Number(pkg.kes).toLocaleString()}</p>
+              <span class="text-xs text-slate-400 block mt-0.5">Approx. $${pkg.usd} USD</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 pt-2">
+              ${(pkg.deliverables || []).map(d => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 font-bold mt-0.5">&check;</span>
+                  <span>${d}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <a
+            href="#brief"
+            onclick="selectBriefPackage('${pkg.name.replace(/'/g, "\\'")}')"
+            class="w-full py-3 px-4 rounded-xl text-center text-xs sm:text-sm font-semibold transition ${pkg.featured ? 'btn-gradient-brand text-white shadow-lg' : 'bg-white/10 hover:bg-white/15 text-white border border-white/10'}"
+          >
+            Choose ${pkg.name}
+          </a>
+        </div>
+      `).join('');
+
+      bindTierCursorMotion();
+
+      document.getElementById('briefPackageSelect').innerHTML = pkgs.map(pkg =>
+        `<option value="${pkg.name}">${pkg.name} &mdash; KES ${Number(pkg.kes).toLocaleString()} ($${pkg.usd}</option>`
+      ).join('');
+
+      updateClientNavUI();
+    }
+
+    function selectBriefPackage(pkgName) {
+      const sel = document.getElementById('briefPackageSelect');
+      if (sel) sel.value = pkgName;
+    }
+
+    function filterProjects(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const match = btn.textContent.trim() === cat;
+        btn.className = match
+          ? 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-violet-600 text-white'
+          : 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10';
+      });
+      const visibleProjects = (appState.projects || []).filter(p => p.visibility !== 'Private');
+      renderProjectsGrid(visibleProjects);
+    }
+
+    function renderProjectsGrid(projects) {
+      const filtered = activeCategory === 'All'
+        ? projects
+        : projects.filter(p => p.category === activeCategory);
+
+      document.getElementById('publicProjectsGrid').innerHTML = filtered.length ? filtered.map(p => `
+        <article class="studio-panel rounded-2xl overflow-hidden group hover:border-cyan-400/50 transition flex flex-col justify-between">
+          <div onclick="openCaseLightbox(${p.id})" class="cursor-pointer">
+            <div class="bg-[#0D1019] relative overflow-hidden">
+              ${p.image ? `<img src="${p.image}" alt="${p.title}" class="w-full h-auto block object-cover group-hover:scale-[1.02] transition duration-300" />` : '<div class="py-16 text-center text-xs text-slate-400">Brand Identity Concept</div>'}
+              ${p.featured ? '<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 font-mono-tech text-[10px] font-bold uppercase tracking-wider shadow">FEATURED</span>' : ''}
+            </div>
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-wider">
+                <span class="text-cyan-300">${p.category}</span>
+                <span class="text-slate-400">${p.year || '2026'}</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition leading-snug">${p.title}</h3>
+              ${p.client ? `<p class="text-xs text-slate-400">${p.client}</p>` : ''}
+              <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${p.description}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-col items-start gap-1.5">
+              ${(p.tools || []).map(t => `<span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono-tech text-slate-300">${t}</span>`).join('')}
+            </div>
+            <button type="button" onclick="openCaseLightbox(${p.id})" class="text-xs font-semibold text-cyan-300 hover:text-white transition shrink-0 cursor-pointer">
+              View Gallery &rarr;
+            </button>
+          </div>
+        </article>
+      `).join('') : '<p class="text-xs text-slate-400 col-span-full py-8 text-center">No case studies in this category yet.</p>';
+    }
+
+    function openHeroPreview(idx) {
+      const slots = (appState.settings && appState.settings.heroShowcase) || [];
+      const slot = slots[idx];
+      if (!slot) return;
+
+      document.getElementById('lbCategory').textContent = `Studio Showcase • ${slot.badge}`;
+      document.getElementById('lbTitle').textContent = slot.title;
+      document.getElementById('lbOrderSimilarBtn').onclick = () => orderSimilarDesign(slot.title, slot.badge);
+      document.getElementById('lbBody').innerHTML = `
+        <div class="bg-[#090B12] rounded-xl p-2 border border-white/10 flex items-center justify-center">
+          <img src="${slot.image}" alt="${slot.title}" class="max-h-[72vh] w-auto object-contain rounded-lg mx-auto" />
+        </div>
+      `;
+      document.getElementById('caseLightboxModal').classList.remove('hidden');
+    }
+
+    function openCaseLightbox(id) {
+      const p = (appState.projects || []).find(item => Number(item.id) === Number(id));
+      if (!p) return;
+      document.getElementById('lbCategory').textContent = `${p.category} ${p.client ? '• ' + p.client : ''}`;
+      document.getElementById('lbTitle').textContent = p.title;
+      document.getElementById('lbOrderSimilarBtn').onclick = () => orderSimilarDesign(p.title, p.category);
+      const allImgs = [p.image, ...(p.gallery || [])].filter(Boolean);
+      document.getElementById('lbBody').innerHTML = `
+        <div class="space-y-3">
+          ${allImgs.map(src => `
+            <div class="bg-[#090B12] rounded-xl p-2 border border-white/10 flex items-center justify-center">
+              <img src="${src}" class="max-h-[70vh] w-auto object-contain rounded-lg mx-auto" />
+            </div>
+          `).join('')}
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">${p.description}</p>
+      `;
+      document.getElementById('caseLightboxModal').classList.remove('hidden');
+    }
+
+    function closeCaseLightbox() {
+      document.getElementById('caseLightboxModal').classList.add('hidden');
+    }
+
+    /* =========================================================
+       CLIENT BRIEF SUBMISSION
+    ========================================================= */
+    document.getElementById('clientBriefForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('briefAttachmentInput');
+      let attachmentName = '';
+      let attachmentUrl = '';
+
+      if (fileInput.files[0]) {
+        attachmentName = fileInput.files[0].name;
+        attachmentUrl = await readFileAsDataURL(fileInput.files[0]);
+      }
+
+      const payload = {
+        clientName: document.getElementById('briefName').value.trim(),
+        clientEmail: document.getElementById('briefEmail').value.trim(),
+        package: document.getElementById('briefPackageSelect').value,
+        budget: document.getElementById('briefBudgetSelect').value,
+        timeline: document.getElementById('briefTimelineSelect').value,
+        details: document.getElementById('briefDetails').value.trim(),
+        attachmentName,
+        attachmentUrl
+      };
+
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const msgEl = document.getElementById('briefFeedbackMsg');
+      msgEl.classList.remove('hidden');
+      if (res.ok) {
+        msgEl.className = 'text-xs font-semibold text-emerald-300';
+        msgEl.textContent = 'Brief received! Open your profile pill in the top bar anytime to check status and download files.';
+        document.getElementById('briefDetails').value = '';
+        fileInput.value = '';
+      } else {
+        msgEl.className = 'text-xs font-semibold text-rose-400';
+        msgEl.textContent = 'Could not submit brief. Please check your fields and try again.';
+      }
+    });
+
+    /* =========================================================
+       CLIENT PROFILE & DELIVERABLE SEEN TRACKING
+    ========================================================= */
+    function openProfileOrAuth() {
+      if (clientUser) {
+        openClientOrdersModal();
+      } else {
+        document.getElementById('clientAuthModal').classList.remove('hidden');
+      }
+    }
+
+    function closeClientAuthModal() {
+      document.getElementById('clientAuthModal').classList.add('hidden');
+    }
+
+    function toggleClientAuthMode() {
+      isClientRegister = !isClientRegister;
+      document.getElementById('cAuthName').classList.toggle('hidden', !isClientRegister);
+      document.getElementById('clientAuthTitle').textContent = isClientRegister ? 'Create Client Account' : 'Client Portal Sign In';
+      document.getElementById('cAuthSwitchBtn').textContent = isClientRegister ? 'Already registered? Sign In' : 'New client? Create an account';
+    }
+
+    document.getElementById('clientAuthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = isClientRegister ? '/api/auth/register' : '/api/auth/login';
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('cAuthName').value,
+          email: document.getElementById('cAuthEmail').value,
+          password: document.getElementById('cAuthPass').value,
+          role: 'client'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const err = document.getElementById('cAuthErr');
+        err.textContent = data.error || 'Authentication failed';
+        err.classList.remove('hidden');
+        return;
+      }
+      clientUser = data.user;
+      localStorage.setItem('im_client_user', JSON.stringify(clientUser));
+      closeClientAuthModal();
+      updateClientNavUI();
+      openClientOrdersModal();
+    });
+
+    function clientLogout() {
+      clientUser = null;
+      localStorage.removeItem('im_client_user');
+      closeClientOrdersModal();
+      updateClientNavUI();
+    }
+
+    function updateClientNavUI() {
+      const navInitials = document.getElementById('profileNavInitials');
+      const label = document.getElementById('profileBtnLabel');
+      const dot = document.getElementById('unseenFilesDot');
+
+      if (!clientUser) {
+        const brandName = (appState.settings && appState.settings.studioName) || 'Infinity Media';
+        navInitials.textContent = getTwoNameInitials(brandName);
+        label.textContent = 'Hi, Infinity';
+        dot.classList.add('hidden');
+        return;
+      }
+
+      navInitials.textContent = getTwoNameInitials(clientUser.name || clientUser.email);
+      const firstName = (clientUser.name || 'Client').split(' ')[0];
+      label.textContent = `Hi, ${firstName}`;
+      document.getElementById('briefName').value = clientUser.name || '';
+      document.getElementById('briefEmail').value = clientUser.email || '';
+
+      const mine = (appState.inquiries || []).filter(i => i.clientEmail.toLowerCase() === clientUser.email.toLowerCase());
+      const hasUnseen = mine.some(i => i.completedFileName && !i.clientHasSeenFile);
+      dot.classList.toggle('hidden', !hasUnseen);
+    }
+
+    async function markFileAsSeen(inquiryId) {
+      await fetch(`/api/admin/inquiries/${inquiryId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clientHasSeenFile: true })
+      });
+    }
+
+    function openClientOrdersModal() {
+      if (!clientUser) return openProfileOrAuth();
+
+      const initials = getTwoNameInitials(clientUser.name || clientUser.email);
+
+      document.getElementById('profileAvatarInitials').textContent = initials;
+      document.getElementById('profileModalTitle').textContent = clientUser.name || 'Client Profile';
+      document.getElementById('clientOrdersSubtitle').textContent = clientUser.email;
+
+      const mine = (appState.inquiries || []).filter(i => i.clientEmail.toLowerCase() === clientUser.email.toLowerCase());
+      mine.filter(i => i.completedFileName && !i.clientHasSeenFile).forEach(i => markFileAsSeen(i.id));
+
+      document.getElementById('clientOrdersList').innerHTML = mine.length ? mine.map(i => `
+        <div class="p-4 rounded-xl bg-[#0D1019] border border-white/10 space-y-2 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span class="font-bold text-white text-sm">${i.package}</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 font-semibold">${i.status}</span>
+              <span class="px-2.5 py-0.5 rounded-full ${i.paymentStatus === 'Paid' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'} font-semibold">${i.paymentStatus || 'Pending'}</span>
+            </div>
+          </div>
+          <p class="text-slate-200">${i.details}</p>
+          ${i.adminReply ? `<div class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-200"><strong>Studio Note:</strong> ${i.adminReply}</div>` : ''}
+          ${i.completedFileUrl ? `
+            <div class="pt-2 flex items-center justify-between gap-2 border-t border-white/10">
+              <span class="text-emerald-300 font-semibold truncate">🎉 ${i.completedFileName}</span>
+              <a href="${i.completedFileUrl}" download="${i.completedFileName}" onclick="markFileAsSeen(${i.id})" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-black font-bold hover:bg-emerald-400 shrink-0">
+                Download Final Design
+              </a>
+            </div>
+          ` : ''}
+        </div>
+      `).join('') : '<p class="text-xs text-slate-300 py-6 text-center">No briefs found under this email yet.</p>';
+
+      document.getElementById('clientOrdersModal').classList.remove('hidden');
+    }
+
+    function closeClientOrdersModal() {
+      document.getElementById('clientOrdersModal').classList.add('hidden');
+    }
+
+    fetch('/api/state').then(r => r.json()).then(renderPublicState);
+    const ws = new WebSocket(`ws://${location.host}`);
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+      if (msg.type === 'SYNC_STATE') renderPublicState(msg);
+    };
+  </script>
+</body>
+</html>
